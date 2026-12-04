@@ -1,0 +1,2 @@
+# Only needed for Neon/PostgreSQL. If install fails on Windows, use Python 3.12 or stay on SQLite.
+psycopg2-binary

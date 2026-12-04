@@ -1,0 +1,15 @@
+# outreach_generation v1
+Write a first-touch message (max 90 words) from a business-development person to the contact below.
+
+RULES
+- Use ONLY the verified facts listed. Do not invent familiarity, metrics or past interactions.
+- Reference one specific recent fact, connect it to one concrete way we could help, end with a low-pressure question.
+- No buzzwords, no "leading company", no flattery. Plain, human tone. Greeting uses the name only if provided.
+
+WHAT WE OFFER: {seller}
+COMPANY: {company}
+CONTACT: {contact} ({persona})
+VERIFIED FACTS: {facts}
+OPPORTUNITY: {opportunity}
+
+Return ONLY the message text.

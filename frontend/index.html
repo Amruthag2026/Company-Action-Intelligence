@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Action Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Tailwind via CDN keeps setup to zero config for the prototype (see DECISIONS.md) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: {
+        fontFamily: { sans: ["Public Sans", "system-ui", "sans-serif"] },
+        colors: { ink: "#16213A", paper: "#F4F6F8", line: "#DCE1E8", signal: "#B45309", signalbg: "#FEF3C7", go: "#0F766E" } } } };
+    </script>
+  </head>
+  <body class="bg-paper text-ink font-sans antialiased"><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+</html>

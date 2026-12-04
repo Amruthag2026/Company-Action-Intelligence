@@ -1,0 +1,21 @@
+{
+  "name": "Analyze company (webhook -> API -> DB)",
+  "nodes": [
+    { "parameters": { "httpMethod": "POST", "path": "analyze-company", "authentication": "headerAuth", "responseMode": "responseNode", "options": {} },
+      "id": "n1", "name": "Webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0], "webhookId": "analyze-company",
+      "credentials": { "httpHeaderAuth": { "id": "", "name": "Webhook Key" } } },
+    { "parameters": { "method": "POST", "url": "http://localhost:8000/api/webhook/analyze", "authentication": "genericCredentialType", "genericAuthType": "httpHeaderAuth",
+        "sendBody": true, "specifyBody": "json", "jsonBody": "={{ { \"website\": $json.body.website } }}", "options": { "timeout": 120000 } },
+      "id": "n2", "name": "Call analyze API", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [260, 0], "onError": "continueErrorOutput",
+      "credentials": { "httpHeaderAuth": { "id": "", "name": "CAI Backend Key" } } },
+    { "parameters": { "respondWith": "json", "responseBody": "={{ $json }}", "options": { "responseCode": 200 } },
+      "id": "n3", "name": "Respond OK", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1, "position": [520, -60] },
+    { "parameters": { "respondWith": "json", "responseBody": "={{ { \"status\": \"failed\", \"message\": \"Could not analyze this company. Check the URL and try again.\" } }}", "options": { "responseCode": 422 } },
+      "id": "n4", "name": "Respond error", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1, "position": [520, 100] }
+  ],
+  "connections": {
+    "Webhook": { "main": [[{ "node": "Call analyze API", "type": "main", "index": 0 }]] },
+    "Call analyze API": { "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }], [{ "node": "Respond error", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
